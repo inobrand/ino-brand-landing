@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ino Brand — Consultoria Estratégica de Marca</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Garet:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --gold:#d4b06a;
+  --gold-light:#e8d5a3;
+  --gold-dim:#a07d3f;
+  --black:#0A0A0A;
+  --gray-900:#1A1A1A;
+  --gray-800:#252525;
+  --off-white:#F8F6F2;
+  --off-white-2:#F2EFE9;
+  --off-white-3:#EDE9E1;
+  --text:#1A1A1A;
+  --text-mid:#4A4A4A;
+  --text-soft:#7A7A7A;
+  --border:#E2DDD6;
+  --lora:'Lora',Georgia,serif;
+  --garet:'Garet','Inter',system-ui,sans-serif;
+  --ease:cubic-bezier(0.4,0,0.2,1);
+}
+html{scroll-behavior:smooth}
+body{background:var(--off-white);color:var(--text);font-family:var(--garet);font-weight:400;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+
+/* NAV */
+.lp-nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1rem 3rem;display:flex;align-items:center;justify-content:space-between;transition:all 0.4s var(--ease)}
+.lp-nav.dark{background:transparent}
+.lp-nav.dark.scrolled{background:rgba(10,10,10,0.95);backdrop-filter:blur(16px);border-bottom:1px solid rgba(212,176,106,0.1)}
+.lp-nav.light{background:rgba(248,246,242,0.97);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+.lp-nav img{height:40px;width:auto;display:block}
+.lp-nav-cta{font-family:var(--garet);font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;padding:9px 20px;border-radius:2px;text-decoration:none;transition:all 0.25s;background:var(--gold);color:var(--black);border:none;cursor:pointer}
+.lp-nav-cta:hover{background:var(--gold-light)}
+.logo-w{display:block}.logo-d{display:none}
+.lp-nav.light .logo-w{display:none}
+.lp-nav.light .logo-d{display:block}
+
+/* HERO */
+.hero{min-height:100vh;background:var(--black);color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:8rem 3rem 5rem;position:relative;overflow:hidden}
+.hero-grain{position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");pointer-events:none;opacity:0.5}
+.hero-accent{position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent 0%,var(--gold) 40%,var(--gold-light) 60%,transparent 100%)}
+.hero-glow{position:absolute;top:20%;right:-5%;width:500px;height:500px;background:radial-gradient(circle,rgba(212,176,106,0.08) 0%,transparent 70%);pointer-events:none}
+.hero-eyebrow{font-family:var(--garet);font-size:11px;font-weight:600;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);margin-bottom:1.75rem}
+.hero h1{font-family:var(--lora);font-weight:500;font-size:clamp(3rem,6.5vw,5.5rem);line-height:1.05;color:#fff;margin-bottom:1.75rem;max-width:800px}
+.hero h1 em{font-style:italic;color:var(--gold)}
+.hero-lead{font-family:var(--garet);font-size:16px;font-weight:400;line-height:1.8;color:rgba(255,255,255,0.52);max-width:540px;margin-bottom:2.75rem}
+.hero-actions{display:flex;align-items:center;gap:2rem;flex-wrap:wrap}
+.btn-primary{display:inline-block;padding:15px 34px;background:var(--gold);color:var(--black);font-family:var(--garet);font-size:12px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;text-decoration:none;border-radius:2px;border:none;cursor:pointer;transition:all 0.25s}
+.btn-primary:hover{background:var(--gold-light);transform:translateY(-1px)}
+.btn-secondary{display:inline-block;padding:15px 34px;background:transparent;color:var(--gold);border:1px solid rgba(212,176,106,0.4);font-family:var(--garet);font-size:12px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;text-decoration:none;border-radius:2px;cursor:pointer;transition:all 0.25s}
+.btn-secondary:hover{border-color:var(--gold);background:rgba(212,176,106,0.06)}
+.ghost-link{font-family:var(--garet);font-size:13px;font-weight:400;color:rgba(255,255,255,0.4);text-decoration:none;display:inline-flex;align-items:center;gap:7px;transition:color 0.2s}
+.ghost-link:hover{color:var(--gold)}
+.ghost-link .arr{transition:transform 0.2s}
+.ghost-link:hover .arr{transform:translateX(4px)}
+
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity 0.7s var(--ease),transform 0.7s var(--ease)}
+.reveal.vis{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}
+
+/* SECTIONS */
+.sec{padding:6rem 3rem}
+.sec-sm{padding:4rem 3rem}
+.container{max-width:1140px;margin:0 auto}
+.sec-eyebrow{font-family:var(--garet);font-size:10.5px;font-weight:700;letter-spacing:0.24em;text-transform:uppercase;color:var(--gold-dim);margin-bottom:1rem;display:block}
+.sec-eyebrow-light{color:var(--gold)}
+.sec-title{font-family:var(--lora);font-size:clamp(2rem,3.5vw,3rem);font-weight:500;line-height:1.15;color:var(--text)}
+.sec-title em{font-style:italic}
+.sec-title-dark{color:#fff}
+.sec-lead{font-family:var(--garet);font-size:15px;font-weight:400;line-height:1.85;color:var(--text-soft);max-width:620px;margin-top:1.25rem}
+.sec-lead-dark{color:rgba(255,255,255,0.45)}
+.divider-light{height:1px;background:var(--border)}
+.divider-dark{height:1px;background:var(--gray-800)}
+
+/* PROBLEMAS */
+.prob-intro-title{font-family:var(--lora);font-size:clamp(1.5rem,3vw,2.2rem);font-weight:500;color:var(--text);line-height:1.3;margin-bottom:1rem}
+.prob-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--border);margin-top:3rem}
+.prob-item{padding:2.25rem;border-bottom:1px solid var(--border);border-right:1px solid var(--border);transition:background 0.25s;display:flex;gap:1.25rem;align-items:flex-start}
+.prob-item:nth-child(even){border-right:none}
+.prob-item:nth-last-child(-n+2){border-bottom:none}
+.prob-item:hover{background:var(--off-white-3)}
+.prob-icon{width:36px;height:36px;border:1px solid rgba(160,125,63,0.3);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--gold-dim)}
+.prob-content .prob-title{font-family:var(--garet);font-size:15.5px;font-weight:700;color:var(--text);margin-bottom:0.5rem}
+.prob-content .prob-text{font-family:var(--garet);font-size:13px;line-height:1.8;color:var(--text-soft)}
+@media(max-width:640px){
+  .prob-grid{grid-template-columns:1fr}
+  .prob-item{border-right:none}
+  .prob-item:nth-last-child(-n+2){border-bottom:1px solid var(--border)}
+  .prob-item:last-child{border-bottom:none}
+}
+
+/* SERVIÇOS */
+.servicos-intro{max-width:620px;margin-bottom:3.5rem}
+.srv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+.srv-card{background:#fff;border:1px solid var(--border);padding:2rem;border-radius:3px;position:relative;overflow:hidden;transition:all 0.3s;display:flex;flex-direction:column;gap:0.85rem}
+.srv-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--gold);opacity:0;transition:opacity 0.3s}
+.srv-card:hover{border-color:rgba(212,176,106,0.4);box-shadow:0 6px 28px rgba(0,0,0,0.07);transform:translateY(-2px)}
+.srv-card:hover::before{opacity:1}
+.srv-icon{width:38px;height:38px;border:1px solid rgba(160,125,63,0.25);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--gold-dim)}
+.srv-name{font-family:var(--lora);font-size:1.2rem;font-weight:500;color:var(--text)}
+.srv-desc{font-family:var(--garet);font-size:13px;line-height:1.75;color:var(--text-soft)}
+.srv-tag{font-family:var(--garet);font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold-dim);margin-top:auto;padding-top:0.75rem;border-top:1px solid var(--border)}
+@media(max-width:900px){.srv-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:540px){.srv-grid{grid-template-columns:1fr}}
+
+/* METODO DARK */
+.metodo-sec{background:var(--black);color:#fff;padding:0}
+.metodo-top{padding:5rem 3rem 4rem;text-align:center;border-bottom:1px solid var(--gray-800);position:relative;overflow:hidden}
+.metodo-bg-text{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:var(--lora);font-size:20vw;font-weight:400;color:rgba(212,176,106,0.025);pointer-events:none;white-space:nowrap;line-height:1;letter-spacing:0.1em}
+.metodo-badge{display:inline-block;padding:5px 18px;border:1px solid rgba(212,176,106,0.22);font-family:var(--garet);font-size:10px;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold);margin-bottom:1.5rem;border-radius:20px}
+.metodo-heading{font-family:var(--lora);font-size:clamp(2.2rem,4.5vw,3.8rem);font-weight:500;color:#fff;margin-bottom:0.75rem}
+.metodo-heading sup{font-family:var(--garet);font-size:0.32em;font-weight:600;letter-spacing:0.1em;color:var(--gold);vertical-align:super}
+.metodo-sub{font-family:var(--garet);font-size:15px;color:rgba(255,255,255,0.38);max-width:480px;margin:0 auto;line-height:1.7}
+.metodo-steps{display:grid;grid-template-columns:1fr 1fr 1fr}
+.metodo-step{padding:3.5rem 2.75rem;border-right:1px solid var(--gray-800);position:relative;overflow:hidden;transition:background 0.3s;display:flex;flex-direction:column;gap:1rem}
+.metodo-step:last-child{border-right:none}
+.metodo-step:hover{background:rgba(212,176,106,0.025)}
+.step-ghost-letter{font-family:var(--lora);font-size:9rem;font-weight:400;color:rgba(212,176,106,0.055);position:absolute;bottom:-2rem;right:1.5rem;line-height:1;pointer-events:none;transition:color 0.4s}
+.metodo-step:hover .step-ghost-letter{color:rgba(212,176,106,0.1)}
+.step-icon-circle{width:44px;height:44px;border:1px solid rgba(212,176,106,0.25);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--gold)}
+.step-num{font-family:var(--garet);font-size:10px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold)}
+.step-title{font-family:var(--lora);font-size:1.75rem;font-weight:500;color:#fff}
+.step-text{font-family:var(--garet);font-size:13.5px;line-height:1.9;color:rgba(255,255,255,0.4);font-weight:400}
+@media(max-width:768px){
+  .metodo-steps{grid-template-columns:1fr}
+  .metodo-step{border-right:none;border-bottom:1px solid var(--gray-800)}
+  .metodo-step:last-child{border-bottom:none}
+}
+
+/* DIFERENCIAIS */
+.dif-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--border);margin-top:3rem}
+.dif-item{padding:2.25rem;border-right:1px solid var(--border);border-bottom:1px solid var(--border);transition:background 0.25s;display:flex;gap:1.25rem;align-items:flex-start}
+.dif-item:nth-child(even){border-right:none}
+.dif-item:nth-last-child(-n+2){border-bottom:none}
+.dif-item:hover{background:var(--off-white-3)}
+.dif-icon{width:36px;height:36px;border:1px solid rgba(160,125,63,0.3);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--gold-dim)}
+.dif-content .dif-name{font-family:var(--garet);font-size:15.5px;font-weight:700;color:var(--text);margin-bottom:0.5rem}
+.dif-content .dif-text{font-family:var(--garet);font-size:13px;line-height:1.8;color:var(--text-soft)}
+@media(max-width:640px){
+  .dif-grid{grid-template-columns:1fr}
+  .dif-item{border-right:none}
+  .dif-item:nth-last-child(-n+2){border-bottom:1px solid var(--border)}
+  .dif-item:last-child{border-bottom:none}
+}
+
+/* DADOS DARK */
+.dados-sec{background:var(--black);color:#fff}
+.dados-inner{text-align:center;max-width:600px;margin:0 auto 4rem}
+.dados-grid{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--gray-800)}
+.dado-item{padding:3rem 1.5rem;border-right:1px solid var(--gray-800);text-align:center;transition:background 0.3s}
+.dado-item:last-child{border-right:none}
+.dado-item:hover{background:rgba(212,176,106,0.04)}
+.dado-num{font-family:var(--lora);font-size:clamp(3rem,5vw,4.5rem);font-weight:500;color:var(--gold);line-height:1;margin-bottom:0.9rem;display:block}
+.dado-text{font-family:var(--garet);font-size:13px;font-weight:400;color:rgba(255,255,255,0.4);line-height:1.7}
+@media(max-width:720px){
+  .dados-grid{grid-template-columns:1fr 1fr}
+  .dado-item:nth-child(2){border-right:none}
+  .dado-item:nth-child(-n+2){border-bottom:1px solid var(--gray-800)}
+}
+@media(max-width:420px){
+  .dados-grid{grid-template-columns:1fr}
+  .dado-item{border-right:none!important;border-bottom:1px solid var(--gray-800)}
+  .dado-item:last-child{border-bottom:none}
+}
+
+/* CTA BAND */
+.cta-band{background:var(--off-white-2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:6rem 3rem;text-align:center}
+.cta-band .sec-title{margin-bottom:1.25rem}
+
+/* FORMULÁRIO DARK */
+.form-sec{background:var(--black);color:#fff;padding:6rem 3rem}
+.form-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:5rem;align-items:start;max-width:1100px;margin:0 auto}
+.form-intro-eyebrow{font-family:var(--garet);font-size:10.5px;font-weight:700;letter-spacing:0.24em;text-transform:uppercase;color:var(--gold);margin-bottom:1.25rem;display:block}
+.form-intro-title{font-family:var(--lora);font-size:clamp(2rem,3.5vw,3rem);font-weight:500;color:#fff;line-height:1.15;margin-bottom:1.5rem}
+.form-intro-title em{font-style:italic;color:var(--gold)}
+.form-intro-text{font-family:var(--garet);font-size:14px;line-height:1.85;color:rgba(255,255,255,0.4)}
+.form-intro-text+.form-intro-text{margin-top:1rem}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
+.f-field{margin-bottom:1.5rem}
+.f-field label{display:block;font-family:var(--garet);font-size:10px;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:rgba(255,255,255,0.3);margin-bottom:0.6rem}
+.f-field input,.f-field textarea,.f-field select{width:100%;border:none;border-bottom:1px solid rgba(255,255,255,0.1);background:transparent;padding:10px 0;font-size:14px;font-family:var(--garet);font-weight:400;color:#fff;outline:none;transition:border-color 0.25s;border-radius:0;-webkit-appearance:none}
+.f-field input::placeholder,.f-field textarea::placeholder{color:rgba(255,255,255,0.18)}
+.f-field input:focus,.f-field textarea:focus,.f-field select:focus{border-color:var(--gold-dim)}
+.f-field textarea{min-height:90px;resize:vertical}
+.f-field select{appearance:none;cursor:pointer;color:rgba(255,255,255,0.38)}
+.f-field select option{background:var(--gray-900);color:#fff}
+@media(max-width:900px){
+  .form-grid{grid-template-columns:1fr;gap:3rem}
+  .f-row{grid-template-columns:1fr}
+}
+
+/* FOOTER */
+footer{background:var(--gray-900);border-top:1px solid var(--gray-800);padding:2rem 3rem}
+.footer-inner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1.25rem;max-width:1140px;margin:0 auto}
+.footer-logo img{height:36px;width:auto;opacity:0.6}
+.footer-social{display:flex;gap:1rem}
+.soc-link{width:36px;height:36px;border:1px solid rgba(212,176,106,0.2);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--gold);transition:all 0.25s;text-decoration:none}
+.soc-link:hover{border-color:var(--gold);background:rgba(212,176,106,0.08)}
+.footer-copy{font-family:var(--garet);font-size:11px;color:rgba(255,255,255,0.2)}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .sec,.form-sec{padding:4rem 1.25rem}
+  .sec-sm{padding:3rem 1.25rem}
+  .hero{padding:7rem 1.25rem 4rem}
+  .cta-band{padding:4rem 1.25rem}
+  .metodo-top{padding:3.5rem 1.25rem 3rem}
+  .metodo-step{padding:2.5rem 1.5rem}
+  footer{padding:1.75rem 1.25rem}
+}
+@media(max-width:860px){
+  .lp-nav{padding:0.9rem 1.25rem}
+  .lp-nav img{height:34px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="lp-nav dark" id="lpNav">
+  <div class="logo-w"><img src="data:image/png;base64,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" alt="Ino Brand"></div>
+  <div class="logo-d"><img src="data:image/png;base64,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" alt="Ino Brand"></div>
+  <a href="#formulario" class="lp-nav-cta">Quero conversar</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="topo">
+  <div class="hero-grain"></div>
+  <div class="hero-accent"></div>
+  <div class="hero-glow"></div>
+  <div class="container" style="position:relative;z-index:1">
+    <p class="hero-eyebrow reveal">Consultoria Estratégica de Marca</p>
+    <h1 class="reveal d1">Sua marca tem potencial.<br>Nós revelamos o <em>caminho</em><br>para ele.</h1>
+    <p class="hero-lead reveal d2">A Ino Brand ajuda empresas a construírem posicionamentos mais claros, relevantes e difíceis de ignorar. Transformando percepção em vantagem competitiva real, com estratégia, direção e comunicação alinhadas ao crescimento do negócio.<br><br>Porque marcas fortes geram autoridade, atraem os clientes certos e sustentam crescimento de forma consistente.</p>
+    <div class="hero-actions reveal d3">
+      <a href="#formulario" class="btn-primary">Quero fortalecer minha marca</a>
+      <a href="#metodo" class="ghost-link">Conheça a metodologia <span class="arr">→</span></a>
+    </div>
+  </div>
+</section>
+
+<div class="divider-light"></div>
+
+<!-- PROBLEMAS -->
+<section class="sec" style="background:var(--off-white-2)" id="problemas">
+  <div class="container">
+    <span class="sec-eyebrow reveal">O que solucionamos</span>
+    <div class="prob-intro-title reveal d1">Muitas empresas cresceram.<br>Mas suas marcas ficaram para trás.</div>
+    <p class="sec-lead reveal d2">A maioria das empresas investe em marketing, mídia paga, conteúdo e comunicação antes de ter clareza estratégica sobre a própria marca. O resultado é uma percepção fraca, inconsistente e facilmente substituível.</p>
+    <div class="prob-grid reveal d2">
+      <div class="prob-item"><div class="prob-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;display:block"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg></div><div class="prob-content"><div class="prob-title">Crescimento limitado</div><p class="prob-text">Quando a percepção da marca não evolui, a empresa encontra dificuldade para expandir, aumentar autoridade e ocupar espaços mais estratégicos no mercado.</p></div></div>
+      <div class="prob-item"><div class="prob-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;display:block"><rect x="2" y="7" width="20" height="14" rx="2"/><line x1="12" y1="11" x2="12" y2="17"/><line x1="9" y1="14" x2="15" y2="14"/></svg></div><div class="prob-content"><div class="prob-title">Competição por preço</div><p class="prob-text">Sem diferenciação clara, o cliente compara empresas apenas por preço, conveniência ou volume — reduzindo margem e valor percebido.</p></div></div>
+      <div class="prob-item"><div class="prob-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;display:block"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div><div class="prob-content"><div class="prob-title">Investimento maior para atrair clientes</div><p class="prob-text">Empresas sem branding estruturado precisam investir cada vez mais em mídia, campanhas e esforço comercial para gerar atenção e confiança.</p></div></div>
+      <div class="prob-item"><div class="prob-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;display:block"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div><div class="prob-content"><div class="prob-title">Dificuldade de escalar vendas</div><p class="prob-text">Sem direção estratégica clara, marketing, comunicação e comercial deixam de atuar de forma alinhada — tornando o crescimento mais lento e inconsistente.</p></div></div>
+      <div class="prob-item"><div class="prob-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;display:block"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div><div class="prob-content"><div class="prob-title">Baixa percepção de valor</div><p class="prob-text">Mesmo entregando qualidade, empresas sem posicionamento forte acabam sendo percebidas como comuns, facilmente substituíveis e menos relevantes.</p></div></div>
+      <div class="prob-item"><div class="prob-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;display:block"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div><div class="prob-content"><div class="prob-title">Crescimento instável</div><p class="prob-text">Quando a marca não constrói autoridade no longo prazo, o crescimento passa a depender apenas de ações imediatas, campanhas e performance constante.</p></div></div>
+      <div class="prob-item"><div class="prob-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;display:block"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><div class="prob-content"><div class="prob-title">Consumidores cada vez mais exigentes</div><p class="prob-text">Hoje, as pessoas escolhem marcas que geram identificação, confiança e percepção de valor. Empresas que não constroem relevância perdem espaço e preferência.</p></div></div>
+      <div class="prob-item"><div class="prob-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;display:block"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div><div class="prob-content"><div class="prob-title">Falta de leads qualificados</div><p class="prob-text">Sem uma marca forte, a empresa atrai pessoas desalinhadas com o que realmente entrega — aumentando esforço comercial e tornando o crescimento mais caro.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider-light"></div>
+
+<!-- SERVIÇOS -->
+<section class="sec" style="background:var(--off-white)" id="servicos">
+  <div class="container">
+    <span class="sec-eyebrow reveal">Nossos serviços</span>
+    <h2 class="sec-title reveal d1">Estratégia antes da execução. <em>Sempre.</em></h2>
+    <p class="sec-lead reveal d2">Na Ino Brand, acreditamos que marcas fortes não surgem de ideias isoladas, mas de decisões estratégicas. Cada projeto começa com uma investigação profunda para entender o cenário atual da marca, identificar oportunidades e construir um caminho consistente para o crescimento.</p>
+    <div class="srv-grid" style="margin-top:3rem">
+      <div class="srv-card reveal"><div class="srv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;display:block"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div><div class="srv-name">Diagnóstico Estratégico de Marca</div><p class="srv-desc">Identificamos como sua marca é percebida hoje, seus diferenciais, fragilidades, oportunidades e o que impede seu crescimento. Ao final, você recebe diretrizes estratégicas claras.</p><span class="srv-tag">Ponto de partida</span></div>
+      <div class="srv-card reveal d1"><div class="srv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;display:block"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div class="srv-name">Posicionamento de Marca</div><p class="srv-desc">Definimos o espaço que sua marca deve ocupar na mente do consumidor, destacando diferenciais, propósito e proposta de valor. O resultado é uma marca mais relevante e difícil de ser comparada só pelo preço.</p><span class="srv-tag">Diferenciação</span></div>
+      <div class="srv-card reveal d2"><div class="srv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;display:block"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div><div class="srv-name">Fortalecimento de Marca</div><p class="srv-desc">Analisamos a consistência da marca em todos os pontos de contato e desenvolvemos estratégias para fortalecer percepção, aumentar autoridade e criar conexões mais sólidas com clientes e parceiros.</p><span class="srv-tag">Autoridade</span></div>
+      <div class="srv-card reveal"><div class="srv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;display:block"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.44"/></svg></div><div class="srv-name">Rebranding</div><p class="srv-desc">Reposicionamos sua marca para refletir a nova fase da empresa, preservando sua essência enquanto atualiza sua percepção no mercado. Mais do que visual — uma marca preparada para os próximos anos.</p><span class="srv-tag">Evolução</span></div>
+      <div class="srv-card reveal d1"><div class="srv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;display:block"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><div class="srv-name">Identidade Verbal</div><p class="srv-desc">Desenvolvemos tom de voz, linguagem, mensagens-chave e diretrizes de comunicação para que toda interação seja consistente, autêntica e reconhecível. Sua marca deixa de comunicar e passa a construir relacionamento.</p><span class="srv-tag">Comunicação</span></div>
+      <div class="srv-card reveal d2"><div class="srv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;display:block"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></div><div class="srv-name">Employer Branding</div><p class="srv-desc">Fortalecemos a percepção da empresa como empregadora, aumentando o engajamento dos colaboradores, atraindo talentos alinhados à cultura e fortalecendo a reputação da organização.</p><span class="srv-tag">Cultura</span></div>
+      <div class="srv-card reveal"><div class="srv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;display:block"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div><div class="srv-name">Lançamento de Marca</div><p class="srv-desc">Estruturamos toda a estratégia de lançamento — posicionamento, narrativa, público, diferenciais, cronograma e plano de comunicação — para que a marca chegue ao mercado de forma consistente e memorável.</p><span class="srv-tag">Novos negócios</span></div>
+      <div class="srv-card reveal d1"><div class="srv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;display:block"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div><div class="srv-name">Identidade Visual</div><p class="srv-desc">Criamos sistemas visuais alinhados ao posicionamento, personalidade e objetivos do negócio. Mais do que um logotipo — uma identidade pensada para crescer junto com a empresa.</p><span class="srv-tag">Design estratégico</span></div>
+      <div class="srv-card reveal d2"><div class="srv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;display:block"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></div><div class="srv-name">Estratégia de Marca</div><p class="srv-desc">Desenvolvemos a estratégia completa da marca: diagnóstico, propósito, posicionamento, diferenciais, público, arquitetura, personalidade, comunicação e plano estratégico. Um trabalho que conecta negócio, marca e crescimento.</p><span class="srv-tag">Projeto completo</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider-dark"></div>
+
+<!-- MÉTODO INO -->
+<section class="metodo-sec" id="metodo">
+  <div class="metodo-top reveal">
+    <div class="metodo-bg-text">INO</div>
+    <span class="metodo-badge">Como trabalhamos</span>
+    <h2 class="metodo-heading">Método INO<sup>TM</sup></h2>
+    <p class="metodo-sub">Estratégia de marca construída para resolver problemas reais de percepção, posicionamento e crescimento.</p>
+  </div>
+  <div class="metodo-steps">
+    <div class="metodo-step reveal">
+      <span class="step-ghost-letter">I</span>
+      <div class="step-icon-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;display:block"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+      <span class="step-num">Etapa 01 — Investigação</span>
+      <div class="step-title">Investigação</div>
+      <p class="step-text">Começamos todo projeto ouvindo. Antes de definir qualquer direção estratégica, mergulhamos no negócio para entender profundamente a empresa, seus desafios, objetivos, visão de futuro, mercado, concorrência e percepção atual da marca.<br><br>Também ouvimos clientes, equipes e pontos de contato importantes para identificar barreiras, oportunidades e desalinhamentos que impactam crescimento, diferenciação e valor percebido.<br><br>É a partir desse diagnóstico que construímos uma estratégia realmente conectada à realidade do negócio.</p>
+    </div>
+    <div class="metodo-step reveal d1">
+      <span class="step-ghost-letter">N</span>
+      <div class="step-icon-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;display:block"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg></div>
+      <span class="step-num">Etapa 02 — Norte</span>
+      <div class="step-title">Norte</div>
+      <p class="step-text">Com base na investigação, definimos os direcionamentos que irão orientar a percepção da marca no mercado.<br><br>Estruturamos posicionamento, diferenciação, narrativa, comunicação, território de marca e os principais pilares estratégicos que sustentam crescimento, relevância e autoridade.<br><br>Aqui, a marca deixa de comunicar de forma genérica e passa a ocupar um espaço mais forte, coerente e estratégico.</p>
+    </div>
+    <div class="metodo-step reveal d2">
+      <span class="step-ghost-letter">O</span>
+      <div class="step-icon-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;display:block"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></div>
+      <span class="step-num">Etapa 03 — Orientação</span>
+      <div class="step-title">Orientação</div>
+      <p class="step-text">Transformamos a estratégia em direcionamentos aplicáveis para comunicação, marketing e crescimento da empresa.<br><br>O objetivo é garantir que a marca seja percebida de forma consistente em todos os pontos de contato — fortalecendo autoridade, atraindo os clientes certos e sustentando crescimento no longo prazo.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider-light"></div>
+
+<!-- DIFERENCIAIS -->
+<section class="sec" style="background:var(--off-white)" id="diferenciais">
+  <div class="container">
+    <span class="sec-eyebrow reveal">Por que a Ino Brand?</span>
+    <h2 class="sec-title reveal d1">Atuação consultiva e <em>estratégica</em></h2>
+    <div class="dif-grid reveal d2">
+      <div class="dif-item"><div class="dif-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;display:block"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div><div class="dif-content"><div class="dif-name">Atuação consultiva e estratégica</div><p class="dif-text">Mais do que executar comunicação, atuamos na construção da direção estratégica que orienta percepção, posicionamento e crescimento da marca.</p></div></div>
+      <div class="dif-item"><div class="dif-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;display:block"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></div><div class="dif-content"><div class="dif-name">Profundidade estratégica</div><p class="dif-text">Acreditamos que marcas fortes não são construídas com decisões superficiais. Investigamos negócio, mercado, percepção e posicionamento para construir estratégias mais sólidas e sustentáveis.</p></div></div>
+      <div class="dif-item"><div class="dif-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;display:block"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></div><div class="dif-content"><div class="dif-name">Branding orientado ao negócio</div><p class="dif-text">Toda construção de marca precisa gerar impacto real. Trabalhamos posicionamento, percepção e diferenciação como ferramentas para crescimento sustentável.</p></div></div>
+      <div class="dif-item"><div class="dif-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;display:block"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div><div class="dif-content"><div class="dif-name">Direcionamento aplicável</div><p class="dif-text">Entregamos estratégias que podem ser utilizadas na prática por marketing, comercial e liderança — não apresentações que ficam esquecidas após a reunião.</p></div></div>
+      <div class="dif-item" style="border-bottom:none;border-right:none;grid-column:1/-1;justify-content:center;text-align:center;flex-direction:column;align-items:center"><div class="dif-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;display:block"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><div class="dif-content"><div class="dif-name">Visão de longo prazo</div><p class="dif-text">Construímos marcas preparadas para crescer com consistência, fortalecer autoridade e manter relevância ao longo do tempo.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider-dark"></div>
+
+<!-- DADOS -->
+<section class="dados-sec sec" id="dados">
+  <div class="container">
+    <div class="dados-inner reveal">
+      <span class="sec-eyebrow sec-eyebrow-light">Dados de mercado</span>
+      <h2 class="sec-title sec-title-dark">Percepção influencia crescimento.</h2>
+      <p class="sec-lead sec-lead-dark" style="margin:1rem auto 0">Hoje, marcas não competem apenas por atenção — competem por relevância, confiança e valor percebido. A forma como uma empresa é percebida impacta diretamente diferenciação, decisão de compra e potencial de crescimento.</p>
+    </div>
+    <div class="dados-grid reveal d1">
+      <div class="dado-item"><span class="dado-num">81%</span><p class="dado-text">dos consumidores precisam confiar em uma marca antes de considerar uma compra</p></div>
+      <div class="dado-item"><span class="dado-num">7 seg</span><p class="dado-text">é o tempo médio para formar uma percepção inicial sobre uma empresa</p></div>
+      <div class="dado-item"><span class="dado-num">59%</span><p class="dado-text">dos consumidores preferem comprar de marcas que reconhecem e percebem valor</p></div>
+      <div class="dado-item"><span class="dado-num">3×</span><p class="dado-text">mais — marcas fortes tendem a gerar maior lembrança e diferenciação no mercado</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider-light"></div>
+
+<!-- CTA BAND -->
+<div class="cta-band" id="cta">
+  <div class="container">
+    <span class="sec-eyebrow reveal" style="display:block;text-align:center">Próximo passo</span>
+    <h2 class="sec-title reveal d1" style="text-align:center;max-width:680px;margin:0 auto 1.25rem">Sua marca está comunicando o <em>tamanho real</em> da sua empresa?</h2>
+    <p class="sec-lead reveal d2" style="text-align:center;margin:0 auto 2.5rem">Vamos construir uma percepção mais clara, estratégica e alinhada ao valor que sua empresa já entrega hoje.</p>
+    <div style="text-align:center" class="reveal d3">
+      <a href="#formulario" class="btn-primary">Quero conversar sobre minha marca</a>
+    </div>
+  </div>
+</div>
+
+<!-- FORMULÁRIO -->
+<section class="form-sec" id="formulario">
+  <div class="form-grid">
+    <div class="reveal">
+      <span class="form-intro-eyebrow">Contato</span>
+      <h2 class="form-intro-title">Vamos <em>conversar</em></h2>
+      <p class="form-intro-text">Preencha as informações ao lado e entraremos em contato para uma conversa sobre os desafios, percepção e posicionamento da sua marca.</p>
+      <p class="form-intro-text">A partir desse primeiro contato, entenderemos o momento da marca e como a Ino Brand pode contribuir de forma estratégica para fortalecer sua percepção no mercado.</p>
+    </div>
+    <div class="reveal d1">
+      <form action="https://formspree.io/f/xjgnpdjg" method="POST" id="contactForm">
+        <div class="f-row">
+          <div class="f-field"><label>Nome</label><input type="text" name="nome" placeholder="Seu nome completo" required></div>
+          <div class="f-field"><label>Empresa</label><input type="text" name="empresa" placeholder="Nome da empresa" required></div>
+        </div>
+        <div class="f-row">
+          <div class="f-field"><label>E-mail</label><input type="email" name="email" placeholder="seu@email.com" required></div>
+          <div class="f-field"><label>WhatsApp</label><input type="tel" name="whatsapp" placeholder="(11) 99999-9999" required></div>
+        </div>
+        <div class="f-field">
+          <label>Serviço de interesse</label>
+          <select name="servico" required>
+            <option value="" disabled selected>Selecione um serviço</option>
+            <option>Diagnóstico Estratégico de Marca</option>
+            <option>Posicionamento de Marca</option>
+            <option>Fortalecimento de Marca</option>
+            <option>Rebranding</option>
+            <option>Identidade Verbal</option>
+            <option>Employer Branding</option>
+            <option>Lançamento de Marca</option>
+            <option>Identidade Visual</option>
+            <option>Estratégia de Marca</option>
+            <option>Não sei ainda</option>
+          </select>
+        </div>
+        <div class="f-field"><label>Como posso ajudar?</label><textarea name="mensagem" placeholder="Conte brevemente sobre sua empresa e o que está buscando..."></textarea></div>
+        <button type="submit" class="btn-primary" style="width:100%;text-align:center;margin-top:0.5rem">Enviar mensagem</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo"><img src="data:image/png;base64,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" alt="Ino Brand"></div>
+    <div>
+      <div class="footer-social">
+        <a href="#" class="soc-link" title="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;display:block"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+        <a href="#" class="soc-link" title="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;display:block"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+        <a href="#" class="soc-link" title="YouTube"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;display:block"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/></svg></a>
+      </div>
+    </div>
+    <p class="footer-copy">© 2025 Ino Brand · Consultoria Estratégica de Marca</p>
+  </div>
+</footer>
+
+<script>
+// Form intercept for thank you page
+document.getElementById('contactForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  const form = e.target;
+  const data = new FormData(form);
+  try {
+    const res = await fetch(form.action, {
+      method: 'POST',
+      body: data,
+      headers: { 'Accept': 'application/json' }
+    });
+    if (res.ok) {
+      window.location.href = 'obrigada.html';
+    } else {
+      alert('Houve um problema no envio. Tente novamente.');
+    }
+  } catch(err) {
+    alert('Sem conexão. Tente novamente.');
+  }
+});
+
+// NAV scroll behavior
+const nav = document.getElementById('lpNav');
+window.addEventListener('scroll', () => {
+  const heroH = document.getElementById('topo').offsetHeight;
+  if (window.scrollY > heroH - 80) {
+    nav.className = 'lp-nav light';
+  } else {
+    nav.className = 'lp-nav dark' + (window.scrollY > 80 ? ' scrolled' : '');
+  }
+}, {passive: true});
+
+// Reveal on scroll
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('vis'); });
+}, {threshold: 0.08, rootMargin: '0px 0px -30px 0px'});
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>

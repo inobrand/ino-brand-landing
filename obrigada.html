@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Obrigada — Ino Brand</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Garet:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --gold:#d4b06a;--gold-light:#e8d5a3;--gold-dim:#a07d3f;
+  --black:#0A0A0A;--gray-900:#1A1A1A;--gray-800:#252525;
+  --lora:'Lora',Georgia,serif;
+  --garet:'Garet','Inter',system-ui,sans-serif;
+  --ease:cubic-bezier(0.4,0,0.2,1);
+}
+html,body{height:100%;margin:0}
+body{
+  background:var(--black);color:#fff;
+  font-family:var(--garet);
+  display:flex;flex-direction:column;
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+
+/* TOP ACCENT */
+.accent-line{
+  height:2px;
+  background:linear-gradient(90deg,transparent 0%,var(--gold) 40%,var(--gold-light) 60%,transparent 100%);
+  flex-shrink:0;
+}
+
+/* MAIN */
+.main{
+  flex:1;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;padding:4rem 2rem;text-align:center;
+  position:relative;overflow:hidden;
+}
+.bg-glow{
+  position:absolute;top:30%;left:50%;transform:translate(-50%,-50%);
+  width:600px;height:600px;
+  background:radial-gradient(circle,rgba(212,176,106,0.06) 0%,transparent 70%);
+  pointer-events:none;
+}
+.bg-text{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  font-family:var(--lora);font-size:22vw;font-weight:400;
+  color:rgba(212,176,106,0.025);pointer-events:none;white-space:nowrap;line-height:1;
+  letter-spacing:0.05em;
+}
+
+/* LOGO */
+.logo-wrap{margin-bottom:3rem;position:relative;z-index:1}
+.logo-wrap img{height:44px;width:auto;display:block;margin:0 auto}
+
+/* ORNAMENT */
+.ornament{
+  width:64px;height:64px;border:1px solid rgba(212,176,106,0.3);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto 2.5rem;position:relative;z-index:1;
+}
+.ornament svg{width:26px;height:26px;color:var(--gold)}
+
+/* CONTENT */
+.content{max-width:560px;margin:0 auto;position:relative;z-index:1}
+.eyebrow{
+  font-family:var(--garet);font-size:10.5px;font-weight:700;
+  letter-spacing:0.24em;text-transform:uppercase;color:var(--gold);
+  margin-bottom:1.5rem;display:block;
+}
+.heading{
+  font-family:var(--lora);font-size:clamp(2rem,4vw,3rem);font-weight:500;
+  color:#fff;line-height:1.15;margin-bottom:2rem;
+}
+.heading em{font-style:italic;color:var(--gold)}
+
+.divider-gold{
+  width:48px;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  margin:2rem auto;
+}
+
+.body-text{
+  font-family:var(--garet);font-size:15px;font-weight:400;
+  line-height:1.85;color:rgba(255,255,255,0.52);
+  margin-bottom:1rem;
+}
+.sign-off{
+  font-family:var(--garet);font-size:13px;font-weight:400;
+  color:rgba(255,255,255,0.3);margin-top:2rem;line-height:1.7;
+}
+.sign-off strong{color:rgba(255,255,255,0.55);font-weight:600}
+.tagline{
+  font-family:var(--lora);font-size:14px;font-style:italic;
+  color:var(--gold);margin-top:0.5rem;display:block;
+}
+
+.btn-back{
+  display:inline-block;margin-top:3rem;
+  padding:13px 32px;background:var(--gold);color:var(--black);
+  font-family:var(--garet);font-size:12px;font-weight:700;
+  letter-spacing:0.14em;text-transform:uppercase;
+  text-decoration:none;border-radius:2px;transition:all 0.25s;
+}
+.btn-back:hover{background:var(--gold-light);transform:translateY(-1px)}
+
+/* ANIMATE IN */
+.fade-up{opacity:0;transform:translateY(20px);animation:fadeUp 0.7s var(--ease) forwards}
+.d1{animation-delay:0.1s}.d2{animation-delay:0.2s}.d3{animation-delay:0.3s}
+.d4{animation-delay:0.4s}.d5{animation-delay:0.5s}
+@keyframes fadeUp{to{opacity:1;transform:none}}
+
+/* FOOTER */
+footer{
+  text-align:center;padding:1.5rem;border-top:1px solid var(--gray-800);flex-shrink:0;
+}
+footer p{font-family:var(--garet);font-size:11px;color:rgba(255,255,255,0.18);letter-spacing:0.05em}
+
+@media(max-width:600px){
+  .main{padding:3rem 1.5rem}
+  .heading{font-size:2rem}
+}
+</style>
+</head>
+<body>
+
+<div class="accent-line"></div>
+
+<main class="main">
+  <div class="bg-glow"></div>
+  <div class="bg-text">INO</div>
+
+  <div class="logo-wrap fade-up">
+    <img src="data:image/png;base64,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" alt="Ino Brand">
+  </div>
+
+  <div class="ornament fade-up d1">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="20 6 9 17 4 12"/>
+    </svg>
+  </div>
+
+  <div class="content">
+    <span class="eyebrow fade-up d2">Mensagem recebida</span>
+    <h1 class="heading fade-up d2">Obrigada pelo <em>contato</em></h1>
+
+    <div class="divider-gold fade-up d3"></div>
+
+    <p class="body-text fade-up d3">Ficamos felizes pelo seu interesse e agradecemos pela confiança em compartilhar um pouco sobre o seu negócio.</p>
+    <p class="body-text fade-up d3">Em breve, entraremos em contato para conhecer melhor o seu momento e entender como podemos ajudar a construir uma marca ainda mais forte e estratégica.</p>
+
+    <div class="sign-off fade-up d4">
+      <strong>Até breve,<br>Equipe Ino Brand</strong>
+      <span class="tagline">Estratégia que transforma.</span>
+    </div>
+
+    <a href="index.html" class="btn-back fade-up d5">← Voltar ao início</a>
+  </div>
+</main>
+
+<footer>
+  <p>© 2025 Ino Brand · Consultoria Estratégica de Marca</p>
+</footer>
+
+</body>
+</html>
